@@ -36,7 +36,7 @@ def main():
 
 
             # Get entities
-            entities = ai_client.recognize_entities(documents=[text])[0].entities
+            entities = ai_client.recognize_entities(documents=[text], language=detectedLanguage.primary_language.iso6391_name)[0].entities
             if len(entities) > 0:
                 print("\nEntities")
                 for entity in entities:
@@ -45,7 +45,7 @@ def main():
 
 
             # Get PII
-            pii_result = ai_client.recognize_pii_entities(documents=[text])[0]
+            pii_result = ai_client.recognize_pii_entities(documents=[text], language=detectedLanguage.primary_language.iso6391_name)[0]
             pii_entities = pii_result.entities
             if len(pii_entities) > 0:
                 print("\nPII Entities")
