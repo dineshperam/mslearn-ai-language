@@ -88,6 +88,16 @@ def transcribe_messages(speech_config):
             playsound(file_path)
 
             # Transcribe the audio file
+            audio_config = speech_sdk.audio.AudioConfig(filename=file_path)
+            speech_recognizer = speech_sdk.SpeechRecognizer(
+                speech_config=speech_config,
+                audio_config=audio_config
+            )
+            result = speech_recognizer.recognize_once_async().get()
+            if result.reason == speech_sdk.ResultReason.RecognizedSpeech:
+                print(f"Transcription: {result.text}")
+            else:
+                print("Error transcribing message: {}".format(result.reason))
 
 
 
