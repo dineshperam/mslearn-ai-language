@@ -43,7 +43,7 @@ def main():
         inputText = ""
         while inputText.lower() != "quit":
             inputText = input("Enter text to translate ('quit' to exit):")
-            if inputText != "quit":
+            if inputText.lower() != "quit":
                 input_text_elements = [InputTextItem(text=inputText)]
                 translationResponse = client.translate(body=input_text_elements, to_language=[targetLanguage])
                 translation = translationResponse[0] if translationResponse else None
